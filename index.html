@@ -28,8 +28,11 @@
 <h2 id="audio-title">The Beast Behind the Code</h2>
 <p class="audio-note">Audiobook · English<br>Listen in order. Each video follows a part of the ebook.</p>
 <ol class="parts" aria-label="Audiobook parts in reading order"><li class="part"><h3>Part I · Video I</h3>
-<div class="video-frame" data-video="tmiHv1nt6SE"></div>
+<div class="video-frame" data-video="tmiHv1nt6SE" data-part="I"></div>
 <a class="youtube-link" href="https://www.youtube.com/watch?v=tmiHv1nt6SE" target="_blank" rel="noopener noreferrer">Watch Part I on YouTube ↗</a>
+</li><li class="part"><h3>Part II · Video II</h3>
+<div class="video-frame" data-video="xA5YC0BTAhU" data-part="II"></div>
+<a class="youtube-link" href="https://www.youtube.com/watch?v=xA5YC0BTAhU" target="_blank" rel="noopener noreferrer">Watch Part II on YouTube ↗</a>
 </li></ol></section>
 <footer>NANI M. · <span id="footer-text">HISTÓRIAS PARA SENTIR</span></footer>
 </main><script>
@@ -45,7 +48,7 @@ function select(lang){
   if(lang==='audiobooks'&&!frame.querySelector('iframe')){
    const player=document.createElement('iframe');
    player.src='https://www.youtube.com/embed/'+frame.dataset.video;
-   player.title='The Beast Behind the Code — Part I · Audiobook';
+   player.title=`The Beast Behind the Code — Part ${frame.dataset.part} · Audiobook`;
    player.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
    player.referrerPolicy='strict-origin-when-cross-origin';
    player.allowFullscreen=true;
