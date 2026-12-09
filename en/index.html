@@ -17,38 +17,124 @@
 <p class="choose">Read or listen</p>
 <nav class="tabs" aria-label="Ebooks and audiobooks"><button type="button" data-tab="ebooks" aria-pressed="true" aria-controls="ebooks"><span class="tab-title">English Ebooks</span><span class="tab-subtitle">Read on Kindle</span></button><button type="button" data-tab="audiobooks" aria-pressed="false" aria-controls="audiobooks"><span class="tab-title">Audiobooks</span><span class="tab-subtitle">Listen on YouTube</span></button></nav>
 <section id="ebooks" class="shelf" aria-label="English Ebooks"><article class="book"><a class="cover" href="https://www.amazon.com/dp/B0HN6L5GYH" target="_blank" rel="noopener noreferrer" aria-label="The Beast Behind the Code by Nani M. — view on Amazon (opens a new tab)"><img src="../assets/the-beast-behind-the-code.jpg" width="1600" height="2560" alt="The Beast Behind the Code — Nani M."></a><a class="buy" href="https://www.amazon.com/dp/B0HN6L5GYH" target="_blank" rel="noopener noreferrer">Read on Kindle <span aria-hidden="true">↗</span></a></article><article class="book"><a class="cover" href="https://www.amazon.com/dp/B0HNMRVZ9F" target="_blank" rel="noopener noreferrer" aria-label="LEGACY: What Blood Leaves Behind — Lighthouse · Book One, by Nani M. — view on Amazon (opens a new tab)"><img src="../assets/legacy-en-final.jpg" width="1024" height="1536" alt="LEGACY — What Blood Leaves Behind. Lighthouse · Book One — Nani M." loading="lazy"></a><a class="buy" href="https://www.amazon.com/dp/B0HNMRVZ9F" target="_blank" rel="noopener noreferrer">Read on Kindle <span aria-hidden="true">↗</span></a></article><article class="book"><a class="cover" href="https://www.amazon.com/dp/B0HQ27V8X8" target="_blank" rel="noopener noreferrer" aria-label="My Younger Employee Wants Forever by Nani M. — view on Amazon (opens a new tab)"><img src="../assets/my-younger-employee-wants-forever.jpg" width="1600" height="2560" alt="My Younger Employee Wants Forever — Nani M." loading="lazy"></a><a class="buy" href="https://www.amazon.com/dp/B0HQ27V8X8" target="_blank" rel="noopener noreferrer">Read on Kindle <span aria-hidden="true">↗</span></a></article></section>
-<section id="audiobooks" class="audiobooks" aria-labelledby="audio-title" hidden>
-<h2 id="audio-title">The Beast Behind the Code</h2>
-<p class="audio-note">Audiobook · English<br>Listen in order. Each video follows a part of the ebook.</p>
-<ol class="parts" aria-label="Audiobook parts in reading order"><li class="part"><h3>Part I · Video I</h3>
-<div class="video-frame" data-video="tmiHv1nt6SE" data-part="I"></div>
-<a class="youtube-link" href="https://www.youtube.com/watch?v=tmiHv1nt6SE" target="_blank" rel="noopener noreferrer">Watch Part I on YouTube ↗</a>
-</li><li class="part"><h3>Part II · Video II</h3>
-<div class="video-frame" data-video="xA5YC0BTAhU" data-part="II"></div>
-<a class="youtube-link" href="https://www.youtube.com/watch?v=xA5YC0BTAhU" target="_blank" rel="noopener noreferrer">Watch Part II on YouTube ↗</a>
-</li></ol></section>
+<section id="audiobooks" class="audiobooks" aria-label="Audiobooks" hidden>
+<!--
+  COMO ATUALIZAR OS AUDIOBOOKS
+  • Nova parte: dentro do audiobook, copie uma linha <li> da lista "parts" e troque
+    o link do YouTube e o nome (ex.: Part III). A ordem da lista é a ordem de escuta.
+  • Novo audiobook: copie um bloco <article class="audiobook"> inteiro e troque o id
+    (sem espaços, ex.: legacy), a capa, o título, o link da Amazon e a lista de partes.
+    Com dois ou mais audiobooks, a escolha de história aparece sozinha no topo.
+  O player, o botão "Next" e o link para o YouTube são montados automaticamente.
+-->
+<nav class="audiobook-picker" aria-label="Choose a story" hidden></nav>
+
+<article class="audiobook" id="the-beast-behind-the-code">
+<header class="audiobook-head"><img src="../assets/the-beast-behind-the-code.jpg" width="1600" height="2560" alt="" loading="lazy"><div>
+<h2>The Beast Behind the Code</h2>
+<p class="audio-note">Audiobook · English<span class="part-count"></span><br>Listen in order. Each video follows a part of the ebook.</p>
+<a class="audiobook-ebook" href="https://www.amazon.com/dp/B0HN6L5GYH" target="_blank" rel="noopener noreferrer">Read the ebook on Kindle ↗</a>
+</div></header>
+<ol class="parts" aria-label="Parts in listening order">
+<li><a href="https://www.youtube.com/watch?v=tmiHv1nt6SE" target="_blank" rel="noopener noreferrer">Part I</a></li>
+<li><a href="https://www.youtube.com/watch?v=xA5YC0BTAhU" target="_blank" rel="noopener noreferrer">Part II</a></li>
+</ol>
+</article>
+
+</section>
 <footer>STORIES TO FEEL</footer>
 </main><script>
-const buttons=[...document.querySelectorAll('[data-tab]')];
+const tabButtons=[...document.querySelectorAll('[data-tab]')];
 const sections=['ebooks','audiobooks'];
-function select(tab,updateHash){
- if(!sections.includes(tab))tab='ebooks';
- for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.tab===tab));
- for(const id of sections)document.getElementById(id).hidden=id!==tab;
- for(const frame of document.querySelectorAll('[data-video]')){
-  if(tab==='audiobooks'&&!frame.querySelector('iframe')){
-   const player=document.createElement('iframe');
-   player.src='https://www.youtube.com/embed/'+frame.dataset.video;
-   player.title=`The Beast Behind the Code — Part ${frame.dataset.part} · Audiobook`;
-   player.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-   player.referrerPolicy='strict-origin-when-cross-origin';
-   player.allowFullscreen=true;
-   frame.appendChild(player);
-  }else if(tab!=='audiobooks'){frame.replaceChildren();}
- }
- if(updateHash)history.replaceState(null,'',tab==='audiobooks'?'#audiobooks':location.pathname+location.search);
+const books=[...document.querySelectorAll('.audiobook')];
+const picker=document.querySelector('.audiobook-picker');
+let currentBook=books[0];
+let currentTab='ebooks';
+
+function videoId(url){
+ try{const u=new URL(url);return u.hostname.endsWith('youtu.be')?u.pathname.slice(1):u.searchParams.get('v');}catch{return null;}
 }
-buttons.forEach(button=>button.addEventListener('click',()=>select(button.dataset.tab,true)));
-window.addEventListener('hashchange',()=>select(location.hash.slice(1),false));
-select(location.hash.slice(1),false);
+
+// Monta o player, o link do YouTube e o botão "Next" de cada audiobook a partir da lista de partes.
+for(const book of books){
+ const links=[...book.querySelectorAll('.parts a')];
+ book.title=book.querySelector('h2').textContent.trim();
+ book.parts=links.map(link=>({id:videoId(link.href),name:link.textContent.trim(),link}));
+ book.current=0;
+ const count=book.querySelector('.part-count');
+ if(count)count.textContent=` · ${links.length} ${links.length===1?'part':'parts'}`;
+ book.frame=document.createElement('div');book.frame.className='video-frame';
+ const actions=document.createElement('div');actions.className='player-actions';
+ book.youtube=document.createElement('a');book.youtube.className='youtube-link';book.youtube.target='_blank';book.youtube.rel='noopener noreferrer';
+ book.next=document.createElement('button');book.next.type='button';book.next.className='next-part';
+ actions.append(book.youtube,book.next);
+ book.querySelector('.parts').before(book.frame,actions);
+ links.forEach((link,i)=>link.addEventListener('click',event=>{event.preventDefault();play(book,i);}));
+ book.next.addEventListener('click',()=>play(book,book.current+1));
+ mark(book);
+}
+
+function mark(book){
+ const part=book.parts[book.current],next=book.parts[book.current+1];
+ book.parts.forEach((p,i)=>i===book.current?p.link.setAttribute('aria-current','true'):p.link.removeAttribute('aria-current'));
+ book.youtube.href=part.link.href;
+ book.youtube.textContent=`Watch ${part.name} on YouTube ↗`;
+ book.next.hidden=!next;
+ if(next)book.next.textContent=`Next: ${next.name} →`;
+}
+
+function load(book,autoplay){
+ const part=book.parts[book.current];
+ const player=document.createElement('iframe');
+ player.src='https://www.youtube.com/embed/'+part.id+(autoplay?'?autoplay=1':'');
+ player.title=`${book.title} — ${part.name} · Audiobook`;
+ player.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+ player.referrerPolicy='strict-origin-when-cross-origin';
+ player.allowFullscreen=true;
+ book.frame.replaceChildren(player);
+}
+
+function play(book,i){
+ if(i<0||i>=book.parts.length)return;
+ book.current=i;mark(book);load(book,true);
+ book.frame.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function showBook(book){
+ currentBook=book;
+ for(const b of books){b.hidden=b!==book;if(b!==book)b.frame.replaceChildren();}
+ for(const button of picker.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.book===book.id));
+ if(currentTab==='audiobooks'&&!book.frame.firstChild)load(book,false);
+}
+
+// Escolha de história: aparece sozinha quando houver dois ou mais audiobooks.
+if(books.length>1){
+ for(const book of books){
+  const button=document.createElement('button');
+  button.type='button';button.dataset.book=book.id;
+  const cover=book.querySelector('.audiobook-head img').cloneNode();cover.alt='';cover.removeAttribute('loading');
+  const name=document.createElement('span');name.textContent=book.title;
+  button.append(cover,name);
+  button.addEventListener('click',()=>{showBook(book);history.replaceState(null,'','#audiobooks/'+book.id);});
+  picker.append(button);
+ }
+ picker.hidden=false;
+}
+
+function select(tab,book,updateHash){
+ if(!sections.includes(tab))tab='ebooks';
+ currentTab=tab;
+ for(const button of tabButtons)button.setAttribute('aria-pressed',String(button.dataset.tab===tab));
+ for(const id of sections)document.getElementById(id).hidden=id!==tab;
+ if(tab==='audiobooks')showBook(book||currentBook);
+ else for(const b of books)b.frame.replaceChildren();
+ if(updateHash)history.replaceState(null,'',tab==='audiobooks'?'#audiobooks'+(books.length>1?'/'+currentBook.id:''):location.pathname+location.search);
+}
+function route(){
+ const [tab,slug]=location.hash.slice(1).split('/');
+ select(tab,books.find(b=>b.id===slug),false);
+}
+tabButtons.forEach(button=>button.addEventListener('click',()=>select(button.dataset.tab,null,true)));
+window.addEventListener('hashchange',route);
+route();
 </script></body></html>
