@@ -5,60 +5,23 @@
 <title>Nani M. | Livros & Ebooks</title>
 <meta name="description" content="Explore os livros de Nani M. Escolha Português ou English e encontre sua próxima leitura no Kindle.">
 <meta name="theme-color" content="#f7f3ed">
-<style>
-:root{color-scheme:light;--paper:#f7f3ed;--ink:#30242a;--wine:#722d44;--line:#d9cfc9}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif;min-height:100svh}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 0 0,#ecdcd080,transparent 55%),radial-gradient(ellipse at 100% 80%,#ead8de65,transparent 60%);z-index:-1}main{max-width:780px;margin:auto;padding:48px 24px 30px;text-align:center}.monogram{display:grid;place-items:center;border:1px solid #b99c9d;border-radius:50%;width:48px;height:48px;margin:auto;color:var(--wine);font:italic 23px Georgia,serif}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;margin:24px 0 12px;color:#79656b}h1{font:normal clamp(52px,9vw,76px)/1.1 Georgia,serif;letter-spacing:-3px;margin:0 0 16px}.intro{font:italic 17px Georgia,serif;color:#79656b;margin:0 0 32px}.divider{display:flex;align-items:center;gap:14px;color:#9c777e;max-width:130px;margin:0 auto 30px;font-size:14px}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}.choose{font-size:12px;color:#79656b;margin-bottom:15px}.languages{display:flex;gap:10px;max-width:460px;margin:0 auto 30px}.languages button{flex:1;min-height:54px;padding:12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font-size:13px;cursor:pointer;transition:background .2s,transform .2s,color .2s}.languages button:hover{border-color:var(--wine);transform:translateY(-2px)}.languages button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}button:focus-visible,a:focus-visible{outline:3px solid #bc8c48;outline-offset:5px}.shelf{min-height:430px}.shelf[hidden]{display:none}.book{max-width:250px;margin:auto;animation:arrive .45s ease both}.cover{display:block;transition:transform .25s}.cover:hover{transform:translateY(-5px) rotate(-1deg)}.cover img{width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 14px 28px #39262c25}.buy{display:flex;justify-content:center;align-items:center;gap:22px;color:var(--wine);text-decoration:none;border-bottom:1px solid #c6a7ae;padding:19px 0 12px;font-size:12px;letter-spacing:.3px}.buy:hover{color:#381521}.empty{padding:92px 16px;animation:arrive .4s ease}.empty .ornament{font:32px Georgia,serif;color:#a47b86}.empty h2{font:normal 29px Georgia,serif;margin:20px 0 10px}.empty p{font-size:13px;color:#79656b;line-height:1.8}.initial{min-height:260px;display:grid;place-content:center;color:#79656b;font:italic 20px Georgia,serif}.initial[hidden]{display:none}footer{border-top:1px solid var(--line);margin-top:45px;padding:23px 0 0;font-size:10px;letter-spacing:1.5px;color:#887479}@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media(max-width:480px){main{padding:30px 22px 22px}.eyebrow{margin-top:20px}.intro{font-size:16px;margin-bottom:25px}.divider{margin-bottom:24px}.languages{gap:8px}.languages button{font-size:12px}.book{max-width:225px}.shelf{min-height:400px}footer{margin-top:30px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-.shelf{display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:36px}.shelf .book{width:250px;margin:0}@media(max-width:480px){.shelf .book{width:225px}}
-.cover{height:375px;display:flex;justify-content:center;align-items:center}.cover img{width:auto;height:100%;max-width:100%;object-fit:contain}@media(max-width:480px){.cover{height:337.5px}}
-.languages{max-width:620px;flex-wrap:wrap}.languages button{flex:1 1 160px}
-.audiobooks{text-align:left;max-width:650px;margin:0 auto;animation:arrive .45s ease both}.audiobooks[hidden]{display:none}
-.audiobooks h2{font:normal 30px/1.2 Georgia,serif;margin:0 0 12px}.audio-note{font-size:13px;line-height:1.7;color:#79656b;margin:0 0 24px}
-.parts{list-style:none;margin:0;padding:0}.part{border-top:1px solid var(--line);padding-top:20px}.part h3{font-size:14px;font-weight:normal;color:var(--wine);margin:0 0 16px}
-.video-frame{width:100%;aspect-ratio:16/9;background:#30242a;border-radius:8px;overflow:hidden}.video-frame iframe{display:block;width:100%;height:100%;border:0}.youtube-link{display:inline-block;color:var(--wine);font-size:13px;padding:16px 0;line-height:1.5}
-.languages button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:72px}.tab-title{display:block;line-height:1.3}.tab-subtitle{display:block;font-size:11px;line-height:1.4;color:#79656b}.languages button[aria-pressed=true] .tab-subtitle{color:#f4e6eb}
-</style>
+<link rel="canonical" href="https://author-nanim.github.io/Landing-Page/">
+<link rel="alternate" hreflang="pt-BR" href="https://author-nanim.github.io/Landing-Page/pt/">
+<link rel="alternate" hreflang="en" href="https://author-nanim.github.io/Landing-Page/en/">
+<link rel="alternate" hreflang="x-default" href="https://author-nanim.github.io/Landing-Page/">
+<script>
+// Links antigos (#pt, #en, #audiobooks) seguem para as novas páginas de cada idioma.
+const legacy={'#pt':'pt/','#en':'en/','#audiobooks':'en/#audiobooks'};
+if(legacy[location.hash])location.replace(legacy[location.hash]);
+</script>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body><main>
 <header><p class="eyebrow">EBOOKS</p><h1>Nani M.</h1><div class="divider" aria-hidden="true">✧</div></header>
-<p class="choose">Escolha sua leitura ou narração · Read or listen</p>
-<nav class="languages" aria-label="Livros e audiobooks"><button type="button" data-lang="pt" aria-pressed="false" aria-controls="pt"><span class="tab-title">Livros em Português</span><span class="tab-subtitle">Ler no Kindle</span></button><button type="button" data-lang="en" aria-pressed="false" aria-controls="en" lang="en"><span class="tab-title">English Ebooks</span><span class="tab-subtitle">Read on Kindle</span></button><button type="button" data-lang="audiobooks" aria-pressed="false" aria-controls="audiobooks" lang="en"><span class="tab-title">Audiobooks</span><span class="tab-subtitle">Listen on YouTube</span></button></nav>
-<div id="initial" class="initial"><span>Sua próxima leitura começa aqui.</span><span lang="en" style="margin-top:12px;font-size:17px">Your next read starts here.</span></div>
-<section id="pt" class="shelf" aria-label="Livros em Português" hidden><article class="book"><a class="cover" href="https://www.amazon.com.br/dp/B0FPZFVPDL" target="_blank" rel="noopener noreferrer" aria-label="Legacy — Nem todo sangue é família, de Nani M. — ver na Amazon (abre em nova aba)"><img src="assets/legacy-pt-nem-todo-sangue.png" width="1024" height="1535" alt="Legacy — Nem todo sangue é família. Lighthouse · Livro 1 — Nani M."></a><a class="buy" href="https://www.amazon.com.br/dp/B0FPZFVPDL" target="_blank" rel="noopener noreferrer">Ler no Kindle <span aria-hidden="true">↗</span></a></article></section>
-<section id="en" class="shelf" aria-label="English Ebooks" lang="en" hidden><article class="book"><a class="cover" href="https://www.amazon.com/dp/B0HN6L5GYH" target="_blank" rel="noopener noreferrer" aria-label="The Beast Behind the Code by Nani M. — view on Amazon (opens a new tab)"><img src="assets/the-beast-behind-the-code.jpg" width="1600" height="2560" alt="The Beast Behind the Code — Nani M."></a><a class="buy" href="https://www.amazon.com/dp/B0HN6L5GYH" target="_blank" rel="noopener noreferrer">Read on Kindle <span aria-hidden="true">↗</span></a></article><article class="book"><a class="cover" href="https://www.amazon.com/dp/B0HNMRVZ9F" target="_blank" rel="noopener noreferrer" aria-label="LEGACY: What Blood Leaves Behind — Lighthouse · Book One, by Nani M. — view on Amazon (opens a new tab)"><img src="assets/legacy-en-final.jpg" width="1024" height="1536" alt="LEGACY — What Blood Leaves Behind. Lighthouse · Book One — Nani M." loading="lazy"></a><a class="buy" href="https://www.amazon.com/dp/B0HNMRVZ9F" target="_blank" rel="noopener noreferrer">Read on Kindle <span aria-hidden="true">↗</span></a></article><article class="book"><a class="cover" href="https://www.amazon.com/dp/B0HQ27V8X8" target="_blank" rel="noopener noreferrer" aria-label="My Younger Employee Wants Forever by Nani M. — view on Amazon (opens a new tab)"><img src="assets/my-younger-employee-wants-forever.jpg" width="1600" height="2560" alt="My Younger Employee Wants Forever — Nani M." loading="lazy"></a><a class="buy" href="https://www.amazon.com/dp/B0HQ27V8X8" target="_blank" rel="noopener noreferrer">Read on Kindle <span aria-hidden="true">↗</span></a></article></section>
-<section id="audiobooks" class="audiobooks" aria-labelledby="audio-title" lang="en" hidden>
-<h2 id="audio-title">The Beast Behind the Code</h2>
-<p class="audio-note">Audiobook · English<br>Listen in order. Each video follows a part of the ebook.</p>
-<ol class="parts" aria-label="Audiobook parts in reading order"><li class="part"><h3>Part I · Video I</h3>
-<div class="video-frame" data-video="tmiHv1nt6SE" data-part="I"></div>
-<a class="youtube-link" href="https://www.youtube.com/watch?v=tmiHv1nt6SE" target="_blank" rel="noopener noreferrer">Watch Part I on YouTube ↗</a>
-</li><li class="part"><h3>Part II · Video II</h3>
-<div class="video-frame" data-video="xA5YC0BTAhU" data-part="II"></div>
-<a class="youtube-link" href="https://www.youtube.com/watch?v=xA5YC0BTAhU" target="_blank" rel="noopener noreferrer">Watch Part II on YouTube ↗</a>
-</li></ol></section>
-<footer>NANI M. · <span id="footer-text">HISTÓRIAS PARA SENTIR</span></footer>
-</main><script>
-const buttons=[...document.querySelectorAll('[data-lang]')];
-const sections=['pt','en','audiobooks'];
-function select(lang){
- if(!sections.includes(lang))return;
- document.querySelector('#initial').hidden=true;
- for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.lang===lang));
- for(const id of sections)document.getElementById(id).hidden=id!==lang;
- document.getElementById('footer-text').textContent=lang==='pt'?'HISTÓRIAS PARA SENTIR':'STORIES TO FEEL';
- for(const frame of document.querySelectorAll('[data-video]')){
-  if(lang==='audiobooks'&&!frame.querySelector('iframe')){
-   const player=document.createElement('iframe');
-   player.src='https://www.youtube.com/embed/'+frame.dataset.video;
-   player.title=`The Beast Behind the Code — Part ${frame.dataset.part} · Audiobook`;
-   player.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-   player.referrerPolicy='strict-origin-when-cross-origin';
-   player.allowFullscreen=true;
-   frame.appendChild(player);
-  }else if(lang!=='audiobooks'){frame.replaceChildren();}
- }
- history.replaceState(null,'','#'+lang);
-}
-buttons.forEach(button=>button.addEventListener('click',()=>select(button.dataset.lang)));
-window.addEventListener('hashchange',()=>select(location.hash.slice(1)));
-select(location.hash.slice(1));
-</script></body></html>
-
+<p class="choose" id="choose-language">Escolha o idioma · <span lang="en">Choose your language</span></p>
+<nav class="language-picker" aria-labelledby="choose-language">
+<a href="pt/" hreflang="pt-BR"><span class="choice-title">Português</span><span class="choice-subtitle">Livros em português</span></a>
+<a href="en/" hreflang="en" lang="en"><span class="choice-title">English</span><span class="choice-subtitle">Ebooks &amp; audiobooks</span></a>
+</nav>
+<footer>NANI M. · HISTÓRIAS PARA SENTIR · <span lang="en">STORIES TO FEEL</span></footer>
+</main></body></html>
