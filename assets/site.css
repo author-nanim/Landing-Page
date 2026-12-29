@@ -112,11 +112,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #bc8c48;outline-offset:5p
 .story-thumb:after{content:"";position:absolute;z-index:2;left:50%;top:50%;margin:-10px 0 0 -6px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
 .story-thumb:hover:before{transform:scale(1.08)}
 .story-length{position:absolute;z-index:1;right:10px;bottom:10px;background:#000000c2;color:#fff;font-size:12px;line-height:1;padding:5px 7px;border-radius:4px}
-.story-genre{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--wine);margin:22px 0 8px}
+.story-genre{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--wine);margin:16px 0 8px}
 .stories h2{font:normal 26px/1.25 Georgia,serif;margin:0 0 10px}
 .story-blurb{font:italic 15px/1.65 Georgia,serif;margin:0 0 14px}
 .story .tropes{margin:0}
-.story-link{display:inline-block;color:var(--wine);font-size:13px;line-height:1.5;padding:16px 0 0}
+.story-link{display:inline-block;color:var(--wine);font-size:13px;line-height:1.5;padding:14px 0 0}
+.story.soon .story-thumb{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#6b2a40,#2a1d23 72%)}
+.story.soon .story-thumb img,.story.soon .story-thumb:before,.story.soon .story-thumb:after{display:none}
+.story-soon{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px;text-align:center;color:#fff}
+.story-soon-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#e3c48d}
+.story-soon-date{font:normal clamp(30px,7vw,46px)/1.15 Georgia,serif}
+.story-soon-time{font-size:13px;line-height:1.5;color:#f1dfe5}
 .stories .audio-fineprint{margin:0}
 .social{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 24px;margin:0 0 14px}
 .social a{color:var(--wine);text-decoration:none;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 0;border-bottom:1px solid transparent}

@@ -102,19 +102,40 @@ function stopStory(story){
  story.frame.remove();story.frame=null;story.thumb.hidden=false;
 }
 
+const channel=document.querySelector('.channel')?.href||'https://www.youtube.com/@NaniM.Audiobooks';
+const dayFormat=new Intl.DateTimeFormat(pt?'pt-BR':'en',{month:'long',day:'numeric'});
+const timeFormat=new Intl.DateTimeFormat(pt?'pt-BR':'en',{hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+
 for(const story of stories){
  story.thumb=story.querySelector('.story-thumb');
  story.name=story.querySelector('.story-title').textContent.trim();
+ const link=document.createElement('a');
+ link.className='story-link';link.target='_blank';link.rel='noopener noreferrer';
+ story.thumb.after(link);
+
+ // História com estreia marcada (data-release): até a hora da estreia, mostra a data no lugar do vídeo.
+ const release=story.dataset.release?new Date(story.dataset.release):null;
+ if(release&&release>new Date()){
+  story.classList.add('soon');
+  story.thumb.removeAttribute('href');story.thumb.removeAttribute('aria-label');story.thumb.removeAttribute('target');
+  const card=document.createElement('span');card.className='story-soon';
+  const label=document.createElement('span');label.className='story-soon-label';label.textContent=pt?'Em breve':'Coming soon';
+  const day=document.createElement('span');day.className='story-soon-date';day.textContent=dayFormat.format(release);
+  const time=document.createElement('span');time.className='story-soon-time';time.textContent=(pt?'Estreia no YouTube · ':'Premieres on YouTube · ')+timeFormat.format(release);
+  card.append(label,day,time);story.thumb.append(card);
+  link.href=channel.split('?')[0]+'?sub_confirmation=1';
+  link.textContent=pt?'Inscreva-se no canal para receber o aviso ↗':'Subscribe to get notified ↗';
+  continue;
+ }
+
+ link.href=story.thumb.href;
+ link.textContent=pt?'Assistir no YouTube ↗':'Watch on YouTube ↗';
  // Sem a miniatura grande no YouTube, fica a versão menor, que sempre existe.
  const img=story.thumb.querySelector('img');
  const fallback=()=>{if(img.getAttribute('srcset'))img.removeAttribute('srcset');};
  img.addEventListener('error',fallback);
  img.addEventListener('load',()=>{if(img.naturalWidth<=120)fallback();});
  if(img.complete&&img.naturalWidth&&img.naturalWidth<=120)fallback();
- const link=document.createElement('a');
- link.className='story-link';link.href=story.thumb.href;link.target='_blank';link.rel='noopener noreferrer';
- link.textContent=pt?'Assistir no YouTube ↗':'Watch on YouTube ↗';
- story.append(link);
  story.thumb.addEventListener('click',event=>{
   event.preventDefault();
   for(const other of stories)if(other!==story)stopStory(other);
