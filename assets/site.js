@@ -6,6 +6,13 @@ const sections=tabButtons.map(button=>button.dataset.tab);
 const defaultTab=sections[0];
 const isHidden=el=>!!el.closest('[hidden]');
 
+// Contador de acessos (GoatCounter): registra os cliques importantes como eventos.
+// Sem o contador na página, não faz nada.
+function track(name){
+ const counter=window.goatcounter;
+ if(counter&&counter.count)counter.count({path:name.slice(0,200),title:name,event:true});
+}
+
 function videoId(url){
  try{const u=new URL(url);return u.hostname.endsWith('youtu.be')?u.pathname.slice(1):u.searchParams.get('v');}catch{return null;}
 }
@@ -70,6 +77,7 @@ function load(book,autoplay){
 function play(book,i){
  if(i<0||i>=book.parts.length)return;
  book.current=i;mark(book);load(book,true);
+ track(`Audiobook · ${book.name} · ${book.parts[i].name}`);
  book.frame.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
@@ -138,6 +146,7 @@ for(const story of stories){
  if(img.complete&&img.naturalWidth&&img.naturalWidth<=120)fallback();
  story.thumb.addEventListener('click',event=>{
   event.preventDefault();
+  track('História · '+story.name);
   for(const other of stories)if(other!==story)stopStory(other);
   const list=story.closest('[data-playlist]')?.dataset.playlist;
   story.frame=document.createElement('div');story.frame.className='video-frame';
@@ -163,12 +172,31 @@ function route(){
  select(tab,books.find(b=>b.id===slug),false);
 }
 if(tabButtons.length){
- tabButtons.forEach(button=>button.addEventListener('click',()=>select(button.dataset.tab,null,true)));
+ tabButtons.forEach(button=>button.addEventListener('click',()=>{select(button.dataset.tab,null,true);track('Aba · '+button.querySelector('.tab-title').textContent);}));
  for(const link of document.querySelectorAll('[data-open-tab]'))link.addEventListener('click',event=>{
   event.preventDefault();select(link.dataset.openTab,null,true);
+  track('Aba · '+document.querySelector(`.tabs [data-tab="${link.dataset.openTab}"] .tab-title`).textContent);
   document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});
  });
  window.addEventListener('hashchange',route);
  route();
 }
+/* ---------- Cliques em links para fora (Amazon, YouTube, Instagram) ---------- */
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href]');
+ if(!link||link.matches('.story-thumb,.parts a'))return;
+ let url;try{url=new URL(link.href);}catch{return;}
+ const box=link.closest('.book,.audiobook,.story');
+ const name=box?(box.querySelector('.cover img')?.alt.replace(/ — Nani M\.$/,'')||box.querySelector('h2')?.textContent.trim()):'';
+ if(/(^|\.)amazon\./.test(url.hostname))track('Kindle · '+(name||url.pathname));
+ else if(/instagram\.com$/.test(url.hostname))track('Instagram');
+ else if(/youtube\.com$|youtu\.be$/.test(url.hostname)){
+  const book=link.closest('.audiobook');
+  const playlist=name||link.closest('.stories')?.getAttribute('aria-label');
+  if(url.searchParams.has('sub_confirmation'))track('YouTube · inscrição');
+  else if(url.pathname.startsWith('/@'))track('YouTube · canal');
+  else if(url.pathname==='/playlist')track('YouTube · playlist'+(playlist?' · '+playlist:''));
+  else track('YouTube · '+(book?`${book.name} · ${book.parts[book.current].name}`:name||'vídeo'));
+ }
+});
 })();
